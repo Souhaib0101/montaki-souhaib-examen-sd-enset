@@ -1,0 +1,26 @@
+server:
+  port: 8888
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: beneficiaries
+              uri: lb://beneficiary-service
+              predicates:
+                - Path=/api/commands/beneficiaries/**,/api/query/beneficiaries/**
+              filters:
+                - StripPrefix=1
+            - id: transfers
+              uri: lb://transfer-service
+              predicates:
+                - Path=/api/commands/transfers/**,/api/query/transfers/**
+              filters:
+                - StripPrefix=1
+            - id: assistant
+              uri: lb://chat-bot-service
+              predicates:
+                - Path=/api/chat
+              filters:
+                - StripPrefix=1
