@@ -1,0 +1,25 @@
+<h1>Bénéficiaires</h1>
+<form #form="ngForm" (ngSubmit)="form.valid && !busy() && create()">
+  <h2>Nouveau bénéficiaire</h2>
+  <div class="fields">
+    <label>Prénom<input required [(ngModel)]="draft.firstName" name="firstName"></label>
+    <label>Nom<input required [(ngModel)]="draft.lastName" name="lastName"></label>
+    <label>RIB (24 chiffres)<input required pattern="[0-9]{24}" maxlength="24" inputmode="numeric" [(ngModel)]="draft.rib" name="rib"></label>
+    <label>Type de personne<select [(ngModel)]="draft.personType" name="personType">
+      <option value="PHYSICAL">Physique</option><option value="LEGAL">Morale</option>
+    </select></label>
+  </div>
+  <button [disabled]="form.invalid || busy()">Créer le bénéficiaire</button>
+</form>
+<p role="status">{{ message() }}</p>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+<div class="heading"><h2>Bénéficiaires enregistrés</h2>
+  <button (click)="refresh()" [disabled]="busy()">Actualiser</button>
+</div>
+<div class="scroll"><table>
+  <thead><tr><th>Nom</th><th>RIB</th><th>Type</th><th>Identifiant</th></tr></thead>
+  <tbody>@for (b of rows(); track b.id) {
+    <tr><td>{{ b.firstName }} {{ b.lastName }}</td><td>{{ b.rib }}</td>
+      <td>{{ b.personType === 'LEGAL' ? 'Morale' : 'Physique' }}</td><td>{{ b.id }}</td></tr>
+  } @empty { <tr><td colspan="4">{{ busy() ? 'Chargement…' : 'Aucun bénéficiaire affiché.' }}</td></tr> }</tbody>
+</table></div>
