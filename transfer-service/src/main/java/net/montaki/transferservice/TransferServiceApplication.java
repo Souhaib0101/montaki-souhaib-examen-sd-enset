@@ -1,13 +1,13 @@
-package net.montaki;
+package net.montaki.transferservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ExamenSdApplication {
+public class TransferServiceApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(ExamenSdApplication.class, args);
+        SpringApplication.run(TransferServiceApplication.class, args);
     }
 
 }

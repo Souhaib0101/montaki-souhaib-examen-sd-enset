@@ -1,10 +1,10 @@
-package net.montaki;
+package net.montaki.configservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ExamenSdApplicationTests {
+class ConfigServiceApplicationTests {
 
     @Test
     void contextLoads() {
